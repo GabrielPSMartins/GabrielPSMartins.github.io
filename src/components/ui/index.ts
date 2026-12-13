@@ -1,5 +1,5 @@
 export { buttonClass } from './button'
-export { Chip, ChipList, StatusBadge } from './Chip'
+export { ChipList, StatusBadge } from './Chip'
 export { cn } from './cn'
 export { Container } from './Container'
 export { GlassPanel } from './GlassPanel'

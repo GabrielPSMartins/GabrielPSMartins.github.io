@@ -72,7 +72,7 @@ function HorasVisual() {
 }
 
 // Grade 7×7 com kernel 3×3 destacado e mapa de ativação 5×5.
-const HOT = new Set([9, 10, 16, 17, 23, 24, 30, 31])
+const HOT = new Set([30, 31])
 const INPUT_CELLS = Array.from({ length: 49 }, (_, i) => {
   const row = Math.floor(i / 7)
   const col = i % 7

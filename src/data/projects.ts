@@ -135,7 +135,6 @@ export const projects: Project[] = [
   {
     slug: 'lab-cnn',
     title: 'Lab de redes neurais convolucionais',
-    // Proposta baseada no notebook do repositório (que não tem README). Aguardando aprovação.
     summary:
       'Notebook que treina uma rede neural convolucional em Keras para classificar as 10 classes de imagens do CIFAR-10 e avalia o modelo com acurácia e matriz de confusão.',
     tagline: 'CNN em Keras no CIFAR-10',

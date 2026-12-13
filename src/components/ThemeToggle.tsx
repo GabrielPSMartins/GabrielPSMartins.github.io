@@ -1,6 +1,5 @@
 import { Moon, Sun } from 'lucide-react'
 import type { Theme } from '../hooks/useTheme'
-import { cn } from './ui'
 
 type Props = { theme: Theme; onToggle: () => void; variant?: 'icon' | 'text' }
 
@@ -26,9 +25,7 @@ export function ThemeToggle({ theme, onToggle, variant = 'icon' }: Props) {
       onClick={onToggle}
       aria-label="Tema claro"
       aria-pressed={light}
-      className={cn(
-        'grid size-11 cursor-pointer place-items-center rounded-xl border border-border-strong bg-transparent text-nav transition-colors hover:text-heading',
-      )}
+      className="grid size-11 cursor-pointer place-items-center rounded-xl border border-border-strong bg-transparent text-nav transition-colors hover:text-heading"
     >
       {light ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
     </button>

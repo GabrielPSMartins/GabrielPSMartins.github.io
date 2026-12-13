@@ -55,7 +55,7 @@
   --font-sans: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, sans-serif;
   --font-mono: 'Martian Mono', ui-monospace, monospace;
 
-  /* Layout desktop-first do design: tablet até 1100px e mobile até 860px. */
+  /* Breakpoints: tablet até 1100px e mobile até 860px. */
   --breakpoint-*: initial;
   --breakpoint-md: 861px;
   --breakpoint-lg: 1101px;
@@ -76,7 +76,7 @@
   }
 }
 
-/* Tema claro (proposta: não estava no design original). */
+/* Tema claro. */
 :root {
   color-scheme: light;
   --bg: #f7f6fb;
@@ -117,7 +117,7 @@
   --pulse: #7b5cf0;
 }
 
-/* Tema escuro (padrão, tokens do design). */
+/* Tema escuro (padrão). */
 :root.dark {
   color-scheme: dark;
   --bg: #050509;

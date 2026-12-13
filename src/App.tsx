@@ -18,25 +18,27 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domAnimation} strict>
-      <a
-        href="#conteudo"
-        className="absolute -top-16 left-4 z-50 rounded-[10px] bg-violet px-4 py-2.5 font-bold text-on-violet no-underline focus:top-3 hover:text-on-violet"
-      >
-        Pular para o conteúdo
-      </a>
-      <Navbar />
-      <main id="conteudo" tabIndex={-1} className="outline-none">
-        <Hero />
-        <About />
-        <Stack />
-        <Projects />
-        <Timeline />
-        <Contact />
-      </main>
-      <Footer />
-      <AnimatePresence>
-        {project?.detail && <ProjectModal key={project.slug} project={{ ...project, detail: project.detail }} onClose={close} />}
-      </AnimatePresence>
+        <a
+          href="#conteudo"
+          className="absolute -top-16 left-4 z-50 rounded-[10px] bg-violet px-4 py-2.5 font-bold text-on-violet no-underline focus:top-3 hover:text-on-violet"
+        >
+          Pular para o conteúdo
+        </a>
+        <Navbar />
+        <main id="conteudo" tabIndex={-1} className="outline-none">
+          <Hero />
+          <About />
+          <Stack />
+          <Projects />
+          <Timeline />
+          <Contact />
+        </main>
+        <Footer />
+        <AnimatePresence>
+          {project?.detail && (
+            <ProjectModal key={project.slug} project={{ ...project, detail: project.detail }} onClose={close} />
+          )}
+        </AnimatePresence>
       </LazyMotion>
     </MotionConfig>
   )

@@ -11,6 +11,7 @@ export const fadeUp: Variants = {
 export const overlay: Variants = {
   hidden: { opacity: 0 },
   show: { opacity: 1, transition: { duration: 0.2 } },
+  exit: { opacity: 0, transition: { duration: 0.2 } },
 }
 
 export const dialog: Variants = {

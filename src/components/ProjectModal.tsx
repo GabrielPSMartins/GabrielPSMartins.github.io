@@ -68,7 +68,7 @@ export function ProjectModal({ project, onClose }: Props) {
           'radial-gradient(900px circle at 20% 0%, color-mix(in oklab, var(--color-glow) 20%, transparent), transparent 60%)',
       }}
       variants={overlay}
-      {...(reduce ? {} : { initial: 'hidden', animate: 'show', exit: 'hidden' })}
+      {...motionProps}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}

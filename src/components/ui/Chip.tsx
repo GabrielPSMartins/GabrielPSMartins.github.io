@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import type { ProjectStatus } from '../../data/projects'
 import { cn } from './cn'
 
-export function Chip({ children }: { children: ReactNode }) {
+function Chip({ children }: { children: ReactNode }) {
   return <span className="rounded-full bg-chip px-3 py-1 text-[13px] leading-normal text-text">{children}</span>
 }
 
