@@ -1,0 +1,237 @@
+@import 'tailwindcss';
+
+/* Tema escuro controlado pela classe .dark no <html> (aplicada antes do paint em index.html). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Tokens semânticos. Os valores mudam por tema (ver :root e :root.dark abaixo);
+ * o Tailwind só enxerga as variáveis, então `bg-violet/20`, `text-muted` etc.
+ * funcionam nos dois temas sem `dark:` espalhado pelo código.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-hairline: var(--hairline);
+  --color-chip: var(--chip);
+  --color-panel: var(--panel);
+  --color-header: var(--header);
+  --color-terminal: var(--terminal);
+  --color-modal: var(--modal);
+  --color-overlay: var(--overlay);
+
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --color-violet-text: var(--violet-text);
+  --color-violet-bright: var(--violet-bright);
+  --color-glow: var(--glow);
+  --color-cyan: var(--cyan);
+  --color-cyan-soft: var(--cyan-soft);
+  --color-blue: var(--blue);
+
+  --color-heading: var(--heading);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-nav: var(--nav);
+  --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
+  --color-on-violet: var(--on-violet);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-rail: var(--rail);
+  --color-node: var(--node);
+  --color-node-stroke: var(--node-stroke);
+  --color-node-out-stroke: var(--node-out-stroke);
+  --color-pulse: var(--pulse);
+}
+
+@theme {
+  --font-sans: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, sans-serif;
+  --font-mono: 'Martian Mono', ui-monospace, monospace;
+
+  /* Layout desktop-first do design: tablet até 1100px e mobile até 860px. */
+  --breakpoint-*: initial;
+  --breakpoint-md: 861px;
+  --breakpoint-lg: 1101px;
+
+  --animate-flow: flow 2.4s linear infinite;
+  --animate-flow-slow: flow 3.2s linear infinite;
+  --animate-breathe: breathe 4s ease-in-out infinite;
+
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -40;
+    }
+  }
+  @keyframes breathe {
+    50% {
+      opacity: 0.5;
+    }
+  }
+}
+
+/* Tema claro (proposta: não estava no design original). */
+:root {
+  color-scheme: light;
+  --bg: #f7f6fb;
+  --surface: rgba(255, 255, 255, 0.72);
+  --border: rgba(24, 18, 52, 0.1);
+  --border-strong: rgba(24, 18, 52, 0.2);
+  --hairline: rgba(24, 18, 52, 0.08);
+  --chip: rgba(24, 18, 52, 0.06);
+  --panel: rgba(238, 236, 247, 0.9);
+  --header: rgba(247, 246, 251, 0.8);
+  --terminal: rgba(255, 255, 255, 0.92);
+  --modal: rgba(255, 255, 255, 0.97);
+  --overlay: rgba(20, 16, 40, 0.45);
+
+  --violet: #6b46e0;
+  --violet-soft: #5b3fc4;
+  --violet-text: #5a3cd0;
+  --violet-bright: #3b2591;
+  --glow: #8e6bff;
+  --cyan: #087286;
+  --cyan-soft: #0b8fa8;
+  --blue: #2f56e0;
+
+  --heading: #0e0c18;
+  --text: #14121f;
+  --text-2: #3a3650;
+  --nav: #4a465e;
+  --muted: #57536b;
+  --muted-2: #625e78;
+  --on-violet: #ffffff;
+
+  --line: #cfc9e6;
+  --line-strong: #9c88e0;
+  --rail: #dcd7ec;
+  --node: #ffffff;
+  --node-stroke: #7b5cf0;
+  --node-out-stroke: #b9a6ff;
+  --pulse: #7b5cf0;
+}
+
+/* Tema escuro (padrão, tokens do design). */
+:root.dark {
+  color-scheme: dark;
+  --bg: #050509;
+  --surface: rgba(255, 255, 255, 0.035);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --hairline: rgba(255, 255, 255, 0.07);
+  --chip: rgba(255, 255, 255, 0.06);
+  --panel: rgba(5, 5, 9, 0.6);
+  --header: rgba(5, 5, 9, 0.72);
+  --terminal: rgba(12, 11, 20, 0.85);
+  --modal: rgba(14, 13, 23, 0.96);
+  --overlay: rgba(5, 5, 9, 0.8);
+
+  --violet: #8e6bff;
+  --violet-soft: #b9a6ff;
+  --violet-text: #c3b3ff;
+  --violet-bright: #e6deff;
+  --glow: #5b3fd6;
+  --cyan: #45d6f0;
+  --cyan-soft: #7fe3f5;
+  --blue: #3d6bff;
+
+  --heading: #f4f2fa;
+  --text: #eceaf4;
+  --text-2: #c9c6d8;
+  --nav: #b4b0c8;
+  --muted: #a9a5be;
+  --muted-2: #8d89a6;
+  --on-violet: #0b0718;
+
+  --line: #3a3358;
+  --line-strong: #6f5bb8;
+  --rail: #2a2540;
+  --node: #1b1830;
+  --node-stroke: #a98bff;
+  --node-out-stroke: #c9b8ff;
+  --pulse: #a98bff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--color-violet-text);
+  }
+  a:hover {
+    color: var(--color-violet-bright);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 3px;
+  }
+
+  /* O header fixo não pode cobrir o alvo da âncora nem o elemento focado. */
+  section[id] {
+    scroll-margin-top: 88px;
+  }
+  html {
+    scroll-padding-top: 88px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-violet) 40%, transparent);
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+
+  /* Rede neural do hero: só animações de opacity e stroke-dashoffset. */
+  .net-pulse {
+    stroke-dasharray: 6 34;
+    animation: var(--animate-flow);
+  }
+  .net-pulse-slow {
+    stroke-dasharray: 4 46;
+    animation: var(--animate-flow-slow);
+  }
+  .net-node {
+    animation: var(--animate-breathe);
+  }
+  .net-paused .net-pulse,
+  .net-paused .net-pulse-slow,
+  .net-paused .net-node {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .net-pulse,
+    .net-pulse-slow,
+    .net-node {
+      animation: none;
+    }
+  }
+}

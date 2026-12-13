@@ -1,76 +1,53 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfólio Gabriel Martins</title>
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,700;0,900;1,300;1,700;1,900&display=swap" rel="stylesheet">
-  
-  <!-- Dev Icon Fonts -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@master/devicon.min.css">
-  
-  <!-- CSS do Projeto -->
-  <link rel="stylesheet" href="css/styles.css">
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gabriel Martins | Software Developer e AI Engineering</title>
+    <meta
+      name="description"
+      content="Portfólio de Gabriel Martins: backend e engenharia de IA, de APIs em FastAPI e Java a visão computacional em PyTorch, LLMs, RAG e agentes."
+    />
+    <meta name="theme-color" content="#050509" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://gabrielpsmartins.github.io/" />
 
-</head>
-<body>
-  <main id="container">
-    <aside id="bio-container">
-      <h2>Gabriel Martins</h2>
-      <img id="bio-image" src="img/Perfil.png" alt="Gabriel Martins">
-      <p>Olá, meu nome é Gabriel Martins e sou <span class="highlight">Estudante de Sistemas de Informação no Centro Universitário de itajubá - FEPI</span>.</p>
-      <p id="welcome-text">Seja bem-vindo!</p>
-      <ul id="social-container">
-        <li>
-          <a href="https://www.facebook.com/profile.php?id=100005444747251" target="_blank">
-            <ion-icon name="logo-facebook"></ion-icon>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.linkedin.com/in/gabriel-martins-b5245b266/" target="_blank">
-            <ion-icon name="logo-linkedin"></ion-icon>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.instagram.com/gabrielpsmartins/" target="_blank">
-            <ion-icon name="logo-instagram"></ion-icon>
-          </a>
-        </li>
-      </ul>
-      <div id="email-container">
-        <ion-icon name="mail-outline"></ion-icon><a href="mailto:martins80gabriel@gmail.com">martins80gabriel@gmail.com</a>
-      </div>
-    </aside>
-    <section id="about-container">
-      <h1 id="name">Gabriel Martins</h1>
-      <p id="title"><span class="highlight">Estudante de Sistemas de informação</span></p>
-      <p class="description">Sou estudante de Sistemas de Informação com uma paixão por aprender novas tecnologias e resolver desafios. Sempre busco melhorar minhas habilidades e me manter atualizado, com o objetivo de criar soluções criativas e eficientes. Adoro explorar novos conhecimentos e aplicar tudo o que aprendo em projetos práticos.</p>
-      <a href="#" id="btn-projects"><ion-icon name="share-social-outline"></ion-icon> <span>Ver Projetos</span></a>
-      <h2 id="skills-section-title">Minhas Skills</h2>
-      <p class="description">Conheça as tecnologias que tenho familiaridade:</p>
-      <div id="skills-container">
-        <div class="skills-box">
-          <p class="skills-title">Front-end</p>
-          <i class="devicon-html5-plain colored"></i>
-          <i class="devicon-css3-plain colored"></i>
-          <i class="devicon-javascript-plain colored"></i>
-        </div>
-        <div class="skills-box">
-          <p class="skills-title">Back-end</p>
-          <i class="devicon-java-plain colored"></i>
-          <i class="devicon-python-plain colored"></i>
-        </div>
-        <div class="skills-box">
-          <p class="skills-title">Databases</p>
-          <i class="devicon-mysql-plain colored"></i>
-        </div>
-      </div>
-    </section>
-  </main>
-  
-  <!-- Ion Icons -->
-  <script src="https://unpkg.com/ionicons@5.1.2/dist/ionicons.js"></script>
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://gabrielpsmartins.github.io/" />
+    <meta property="og:title" content="Gabriel Martins | Software Developer e AI Engineering" />
+    <meta
+      property="og:description"
+      content="Backend e engenharia de IA: APIs em FastAPI e Java, visão computacional em PyTorch, LLMs, RAG e agentes."
+    />
 
-</body>
+    <!-- Aplica o tema antes do primeiro paint para evitar flash. Padrão: escuro. -->
+    <script>
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('theme')
+          var light = saved
+            ? saved === 'light'
+            : window.matchMedia('(prefers-color-scheme: light)').matches
+          if (light) document.documentElement.classList.remove('dark')
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main style="max-width: 640px; margin: 0 auto; padding: 48px 24px; font-family: system-ui, sans-serif; color: #ECEAF4; background: #050509">
+        <h1>Gabriel Martins</h1>
+        <p>Software Developer | AI Engineering</p>
+        <p>
+          <a href="https://github.com/GabrielPSMartins" style="color: #c3b3ff">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/gabriel-martins-b5245b266/" style="color: #c3b3ff">LinkedIn</a> ·
+          <a href="https://medium.com/@martinsdocs90" style="color: #c3b3ff">Medium</a> ·
+          <a href="/engenheiro_de_ia.pdf" download style="color: #c3b3ff">Currículo em PDF</a>
+        </p>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
